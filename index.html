@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برنامج Push Pull Legs</title>
+<meta name="claude:search" content="Gym training program in a push pull legs split with two push days and two pull days that complement each other plus one legs day and a padel fitness block of mobility, agility and injury-prevention moves, each ending with a core and abs block. Every exercise shows real start and end photos, sets, reps, rest and form cues in Arabic, with set checkboxes and a weight box to log the session. The week strip at the top doubles as day tabs; white training-card look with a red accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a coach's card — direct, short, Egyptian Arabic, no fluff
+   IDEA: the printed training cards clipped to a clipboard, one per day of the week
+   PICTURE: real start/end photos of every move, large, side by side
+   COLOUR and TYPE: white and rubber-floor black, bumper-plate red for what you tick; Cairo only
+   LAYOUT: modest title + numbers strip, the week strip as day tabs, then the chosen day in order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#f0f0ec);--mute:light-dark(#5d5d58,#a9a9a2);--panel:light-dark(#f1f1ed,#1d1d1c);--line:light-dark(#dcdcd6,#323230);--red:light-dark(#cf2236,#ff5265);--redbg:light-dark(#fde8ea,#3a1418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Cairo","Segoe UI",Tahoma,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0 0 6px;text-wrap:balance;font-weight:800}
+h2{font-size:24px;margin:0 0 4px;font-weight:800}
+.lead{color:var(--mute);margin:0;max-width:66ch}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:22px}
+.stat{background:var(--bg);padding:14px 16px}
+.stat b{display:block;font-size:clamp(21px,3vw,27px);line-height:1.2;white-space:nowrap}
+.stat span{color:var(--mute);font-size:14px}
+.why{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.why p{margin:0;font-size:15px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:20px}
+.week>*{border:1px solid var(--line);border-radius:12px;padding:8px 6px;background:var(--bg);text-align:center;font:inherit;font-size:13px;line-height:1.35;color:var(--mute)}
+.week b{display:block;color:var(--ink);font-size:15px}
+.week button{cursor:pointer;min-height:58px;color:var(--ink)}
+.week button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.week button[aria-pressed=true] b{color:#fff}
+.week .today{box-shadow:inset 0 -3px 0 var(--red)}
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.prog .wrap{display:flex;align-items:center;gap:14px}
+.bar{flex:1;height:10px;background:var(--panel);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.prog small{white-space:nowrap;font-weight:700}
+.reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.dayhd{margin:10px 0 6px}
+.dayhd h2{font-size:clamp(24px,3.4vw,32px)}
+.pair{background:var(--redbg);border-radius:12px;padding:10px 14px;font-size:15px;margin-top:10px}
+.sec{margin:30px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec h2{font-size:21px}
+.sec p{margin:0;color:var(--mute);font-size:15px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.card.done{border-color:var(--red)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
+.pics figure{margin:0;position:relative}
+.pics img{width:100%;aspect-ratio:3/2;object-fit:contain;border-radius:10px;display:block;background:var(--panel)}
+.pics figcaption{position:absolute;bottom:6px;inset-inline-start:6px;background:rgba(0,0,0,.66);color:#fff;font-size:13px;padding:1px 8px;border-radius:7px}
+.hd{display:flex;gap:10px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.hd h3{margin:0;font-size:21px;line-height:1.3}
+.en{color:var(--mute);font-size:14px;direction:ltr;unicode-bidi:isolate}
+.rx{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rx span{background:var(--panel);border-radius:8px;padding:2px 10px;font-size:14px;white-space:nowrap}
+.rx .main{background:var(--redbg);color:var(--red);font-weight:700}
+ul{margin:6px 0 0;padding-inline-start:20px}
+li{margin-bottom:3px;font-size:15px}
+.warn{font-size:14px;color:var(--mute);margin:8px 0 0}
+.warn b{color:var(--red)}
+.log{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.log label{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.log input{width:84px;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;text-align:center}
+.set{min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.set[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.box{background:var(--panel);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.box h3{margin:0 0 6px;font-size:19px}
+.box p,.box li{font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n{text-align:center;white-space:nowrap}
+td.wk{font-weight:800;color:var(--red)}
+.foot{color:var(--mute);font-size:13px;margin-top:28px}
+.foot a{color:inherit}
+@media(max-width:860px){.card{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}.week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.prog .wrap{gap:10px}.week{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>برنامج Push · Pull · Legs</h1>
+  <nav class="week" id="week" aria-label="أيام الأسبوع"></nav>
+  <p class="lead" style="font-size:14px;margin-top:8px">الأحد راحة (مشي خفيف وموبيليتي لو حابب). يوم الرجل الاتنين، والديدلفت الأربع بعده بيومين. الجمعة ضهر من غير ديدلفت، فرجلك بتبقى مرتاحة يوم السبت. فيتنس البادل كامل يوم الخميس، وموبيليتي وحماية الكتف بس التلات والأربع والجمعة، ومفيش يوم الرجل. لما البادل يرجع هنعيد التوزيع.</p>
+</div></header>
+
+<div class="prog"><div class="wrap">
+  <small id="pct">0 / 0 مجموعة</small>
+  <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+  <button class="reset" id="reset" type="button">ابدأ اليوم من جديد</button>
+</div></div>
+
+<main class="band" style="padding-top:8px"><div class="wrap">
+  <div id="day"></div>
+
+  <div class="sec"><h2>لو فوّت يوم</h2></div>
+  <div class="box">
+    <ul>
+      <li><b>التمرين بالترتيب مش بالأيام:</b> Legs ← Push A ← Pull A ← Push B ← Pull B. لو فوّت يوم، المرة الجاية اعمل نفس اليوم اللي فوّته، والباقي يتأخر يوم. من شريط الأسبوع اللي فوق اختار اليوم اللي عليك.</li>
+      <li><b>الأحد ممكن يعوّض:</b> لو فوّت يوم وإنت مش مرهق يوم الأحد، اعمله الأحد. لو مرهق، ريّح وكمّل بالترتيب.</li>
+      <li><b>متعملش Legs ولا Pull A يوم الجمعة أو السبت:</b> لو التأخير وقّعهم هناك، اعمل بدالهم اليوم اللي بعدهم في الترتيب (Push A مكان Legs، أو Push B مكان Pull A)، وارجعلهم الأسبوع الجاي.</li>
+      <li><b>متجمعش يومين في يوم:</b> لو فوّت يومين في نفس الأسبوع، كمّل بالترتيب عادي حتى لو الأسبوع خلص قبل ما تخلص. ده أحسن من تمرين طويل ومجهد.</li>
+      <li><b>متعملش يوم الرجل وPull A ورا بعض:</b> الترتيب أصلًا بيفصلهم بـ Push A، فطول ما إنت ماشي بالترتيب مفيش مشكلة.</li>
+      <li><b>لو مش هتعرف تروح الجيم خالص النهارده:</b> اعمل 25 دقيقة في البيت: موبيليتي البادل، و3 لفات من ضغط على الأرض لحد قبل التعب بعدّتين و15 سكوات بوزن الجسم وبلانك 45 ثانية، أو امشي 45 دقيقة. ده مش بيعوّض التمرين، فبرضه اعمل اليوم اللي فوّته في الجيم المرة الجاية.</li>
+      <li><b>الأكل ميتغيرش</b> في الأيام اللي مبتتمرنش فيها، لأن نزول الدهون جاي من الأكل أكتر من التمرين.</li>
+    </ul>
+  </div>
+
+  <div class="sec"><h2>إزاي تتقدم</h2></div>
+  <div class="box">
+    <ul>
+      <li><b>الوزن الصح:</b> آخر مجموعة تخلص وإنت لسه فاضلّك عدّتين تقدر تعملهم (RIR 2). المجموعات المكتوب عليها «بأعلى وزن» بتخلص وفاضلّك عدة واحدة بس.</li>
+      <li><b>الزيادة:</b> لما تعمل الحد الأعلى من العدات في كل المجموعات، زوّد 2.5 كجم المرة الجاية (5 كجم في الديدلفت) وارجع للحد الأدنى.</li>
+      <li><b>البلانك والسايد بلانك:</b> زوّد 10 ثواني كل أسبوع.</li>
+      <li><b>كل 6 أسابيع:</b> أسبوع خفيف بنفس التمارين ونص المجموعات.</li>
+      <li>أي وجع في المفصل أو أسفل الضهر (مش تعب في العضلة) وقّف التمرين ده وقولّي ونغيّره.</li>
+    </ul>
+  </div>
+
+
+  <p class="foot">الصور من قاعدة بيانات التمارين المفتوحة <a href="https://github.com/yuhonas/free-exercise-db">free-exercise-db</a> (ملكية عامة). الصورة الأولى وضع البداية والتانية وضع النهاية. علامات المجموعات والأوزان بتتحفظ على الجهاز ده بس.</p>
+</div></main>
+
+<script>
+{
+const X = (id, img, ar, en, sets, reps, rest, gear, cues, warn) => ({id, img, ar, en, sets, reps, rest, gear, cues, warn});
+
+const DAYS = {
+  'push-a': {padel:'light', tab:'Push A', wd:'التلات', title:'Push A: البنش الفلات هو الأساسي',
+    pair:'بيكمّل Push B: هنا البار على البنش الفلات والدمبل على الانكلاين، وفي B العكس. الكتف هنا بالدمبل وفي B بالجهاز، والترايسبس هنا بوش داون وفي B فوق الراس.',
+    warm:['5 دقايق عجلة أو إليبتيكال لحد ما تعرق خفيف.','لف الكتف لقدّام ولورا 10 مرات، و15 مرة شد أستك قدام صدرك (band pull-apart).','قبل البنش: البار فاضي ×12، ونص وزنك ×8، و75% منه ×4. دول مش محسوبين.'],
+    main:[
+      X('bench','Barbell_Bench_Press_-_Medium_Grip','بنش برس بالبار','Barbell Bench Press',3,'6–8 عدات','راحة 2–2.5 د','بار + بنش مستوي',['لوحين الكتف لورا ولتحت وثابتين، وصدرك طالع لفوق.','رجلك ثابتة في الأرض والوسط لازق في البنش.','البار ينزل على أسفل الصدر، والكوع بزاوية حوالي 45° مع جسمك.'],'متخبطش البار في صدرك ومترفعش وسطك. لو لوحدك اشتغل بالسيفتي أو اطلب حد يسبوتك.'),
+      X('incline','Incline_Dumbbell_Press','بنش عالي بالدمبلز','Incline Dumbbell Press',3,'8–10 عدات','راحة 90 ث','دمبلز + بنش بميل 30°',['الميل 30° بس، أكتر من كده بيبقى تمرين كتف.','انزل لحد ما تحس بشد في الصدر، واطلع في خط مايل لفوق.','الدمبلز ميخبطوش في بعض فوق.'],'متسيبش الكوع يفتح 90° للجنب، ده بيتعب الكتف.'),
+      X('ohp','Seated_Dumbbell_Press','ضغط كتف بالدمبلز (بأعلى وزن)','Seated Dumbbell Shoulder Press',2,'6–8 عدات','راحة 2 د','دمبلز + بنش بضهر 90°',['قبلهم مجموعة إحماء واحدة بنص الوزن ×8.','ضهرك لازق في المسند وبطنك مشدودة.','ادفع لفوق من غير ما تقفل الكوع جامد، وانزل في 2 ثانية.'],'لو ضهرك اتقوّس عشان ترفع، الوزن تقيل.'),
+      X('lat','Side_Lateral_Raise','رفرفة جانبي وإنت واقف','Dumbbell Lateral Raise',3,'12–15 عدة','راحة 60 ث','دمبلز خفيفة',['ارفع لحد مستوى الكتف بس، والكوع هو اللي بيقود الحركة.','الكوع منحني سنة والصوابع مش أعلى من الكوع.','انزل ببطء، متسيبش الدمبل يقع.'],'متتمرجحش بجسمك. 6–8 كجم في الأول طبيعي جدًا.'),
+      X('push','Triceps_Pushdown_-_Rope_Attachment','ترايسبس بالحبل (بوش داون)','Rope Triceps Pushdown',3,'10–12 عدة','راحة 60 ث','كابل + حبل',['الكوع لازق في جنبك وثابت، الحركة من الكوع بس.','تحت خالص افتح الحبل للجنبين واعصر ثانية.'],'لو كتفك بيتحرك لقدام عشان تنزل الوزن، خفّف.')],
+    coreNote:'دايرة: 3 تمارين ورا بعض، راحة دقيقة بعد كل لفة، 3 لفات. التركيز: البطن من قدام وثبات الوسط.',
+    core:[
+      X('roll','Ab_Roller','العجلة (Ab Roller) من على الركبة','Ab Wheel Rollout',3,'8–10 عدات','على طول للي بعده','عجلة البطن + مرتبة',['اقفل بطنك وشد المقعدة قبل ما تتحرك.','اطلع لقدام لحد المسافة اللي ضهرك فيها لسه مستقيم، وارجع بالبطن مش بالدراع.'],'لو وسطك نزل لتحت (ضهرك اتقوس) قصّر المسافة.'),
+      X('crunch','Cable_Crunch','كرانش بالكابل','Cable Crunch',3,'12–15 عدة','على طول للي بعده','كابل + حبل + مرتبة',['اركع والحبل جنب راسك، والوسط ثابت.','لف ضهرك لتحت كأنك بتقرّب صدرك من وسطك، ونَفَسك طالع.'],'لو بتشد بدراعك أو بتقعد على كعبك، الوزن تقيل.'),
+      X('plank','Plank','بلانك','Plank',3,'40–60 ثانية','راحة 60 ث بعد اللفة','مرتبة بس',['جسمك خط واحد من الراس للكعب.','اعصر المقعدة وشد بطنك، ونَفَسك طبيعي.'],'وقّف لما الوسط يبدأ ينزل.')],
+    cardio:'مشي على المشاية بميل 15–20 دقيقة: ميل 10–12، سرعة 5–5.5 كم/س، من غير ما تمسك في المشاية.'},
+
+  'pull-a': {padel:'light', tab:'Pull A', wd:'الأربع', title:'Pull A: يوم الديدلفت',
+    pair:'الديدلفت هنا بس، وهو أول تمرين وإنت فايق. اللات بول داون في اليومين: هنا مسكة واسعة بعد الديدلفت، وفي B مسكة ضيقة كأول تمرين وتقيل. البايسبس هنا بالبار وفي B بالدمبل على بنش مايل.',
+    warm:['5 دقايق على جهاز التجديف (rowing) أو العجلة.','10 مرات قطة وجمل (cat-camel) على الأرض، و10 كوبري مقعدة (glute bridge).','قبل الديدلفت: البار فاضي ×8، و40% ×5، و60% ×3، و80% ×2. دول مش محسوبين.'],
+    main:[
+      X('pa-dl','Barbell_Deadlift','ديدلفت بالبار','Barbell Deadlift',3,'5 عدات','راحة 3 د','بار + أوزان',['رجلك بعرض الحوض والبار فوق نص رجلك، قريب من القصبة.','انزل بالوسط لورا لحد ما تمسك البار، صدرك لفوق وضهرك مفرود.','شد البار لفوق سنة قبل ما ترفع عشان «تشيل الرخاوة»، وبعدين ادفع الأرض برجلك.','فوق اقف مفرود واعصر المقعدة، متميلش لورا.','انزل بنفس الطريقة: الوسط لورا الأول والبار لازق في رجلك.'],'أسفل الضهر لو اتقوّس يبقى الوزن تقيل، خفّف فورًا. لو أول مرة تلعبه، ابدأ بأوزان خفيفة أسبوعين وصوّر نفسك من الجنب.'),
+      X('pa-lpd','Wide-Grip_Lat_Pulldown','لات بول داون مسكة واسعة','Wide-Grip Lat Pulldown',3,'8–10 عدات','راحة 90 ث','جهاز البول داون + بار طويل',['امسك أوسع من كتفك سنة، وصدرك لفوق.','اسحب البار لأعلى الصدر، والكوع نازل لتحت ولورا.','اطلع ببطء في 2 ثانية لحد ما دراعك يتفرد وتحس بشد في جنبك.'],'متميلش لورا كتير وتتمرجح، ميل بسيط بس.'),
+      X('pa-row','Seated_Cable_Rows','سحب أرضي بالكابل','Seated Cable Row',3,'10–12 عدة','راحة 90 ث','كابل + مقبض V',['ضهرك مفرود وثابت، الحركة من الدراع والكتف.','اسحب لحد سرّتك واعصر لوحين الكتف ثانية.','ارجع ببطء وسيب كتفك يتمد لقدام سنة.'],'متهزّش جسمك لقدام ولورا عشان تسحب الوزن.'),
+      X('pa-face','Face_Pull','فيس بول بالحبل','Face Pull',3,'15 عدة','راحة 60 ث','كابل عالي + حبل',['الكابل في مستوى وشك.','اسحب الحبل ناحية جبهتك والكوع عالي، وافتح الحبل للجنبين.','ده للكتف الخلفي ولوقفة كتف صحية مع كل البنش.'],'ده مش تمرين وزن، خفيف ونضيف.'),
+      X('pa-curl','Barbell_Curl','بايسبس بالبار','Barbell Curl',3,'8–10 عدات','راحة 60 ث','بار مستقيم أو EZ',['الكوع جنب جسمك وثابت.','اطلع لحد ما البايسبس ينقبض، وانزل في 2 ثانية.'],'متتمرجحش بضهرك عشان تطلع الوزن.')],
+    coreNote:'دايرة: تمرينين ورا بعض، 3 لفات. البطن هنا أخف عشان الضهر اشتغل في الديدلفت.',
+    core:[
+      X('pa-hlr','Hanging_Leg_Raise','رفع رجل وإنت متعلق','Hanging Leg Raise',3,'8–12 عدة','على طول للي بعده','بار عقلة',['اتعلق ثابت من غير مرجحة.','ارفع ركبك لصدرك ولف الحوض لفوق، مش بس رفع رجل.','انزل ببطء.'],'لو بتتمرجح، اثبت ثانية بين كل عدة. لو صعب، اعمله والركبة مثنية.'),
+      X('pa-pallof','Pallof_Press','بالوف بريس','Pallof Press',3,'10 لكل جنب','راحة 60 ث بعد اللفة','كابل في مستوى الصدر',['اقف وجنبك للكابل، والمقبض عند صدرك.','ادفع لقدام واثبت ثانيتين، وجسمك ممنوع يلف.'],'لو جسمك لف ناحية الكابل، الوزن تقيل.')],
+    cardio:'مشي على المشاية بميل 10–15 دقيقة بس، لأن الديدلفت مجهد.'},
+
+  'legs': {tab:'Legs', wd:'الاتنين', title:'Legs: السكوات هو الأساسي',
+    pair:'يوم رجل واحد في الأسبوع كفاية، لأن الديدلفت يوم الأربع شايل الخلفية وأسفل الضهر. السبليت سكوات والهيب ثرست بيقوّوا الجري والتغيير المفاجئ للاتجاه، والبادل لما يرجع هيشغّل الرجل كمان. أول أسبوعين خلّي الأوزان أخف (فاضلّك 3 عدات) لحد ما رجلك تتعود.',
+    warm:['5 دقايق عجلة.','10 سكوات بوزن الجسم، و8 لانج لكل رجل، و10 كوبري مقعدة.','قبل السكوات: البار فاضي ×10، و50% ×5، و70% ×3، و85% ×1. دول مش محسوبين.'],
+    main:[
+      X('lg-squat','Barbell_Squat','سكوات بالبار','Barbell Back Squat',3,'6–8 عدات','راحة 2.5–3 د','بار + سكوات راك',['البار على العضلة اللي فوق ضهرك مش على الرقبة، ورجلك بعرض كتفك أو أعرض سنة.','خد نفَس واقفل بطنك قبل ما تنزل.','انزل لحد ما فخدك يبقى موازي للأرض أو أوطى، والركبة ماشية في اتجاه صوابع رجلك.','اطلع بدفع الأرض، والصدر والوسط طالعين مع بعض.'],'الركبة متدخلش لجوه والكعب ميترفعش. اشتغل جوه الراك والسيفتي مظبوط تحت مستوى نزولك.'),
+      X('lg-split','Split_Squat_with_Dumbbells','بلغاري سبليت سكوات بالدمبل','Bulgarian Split Squat',3,'8 لكل رجل','راحة 60 ث بين الرجلين','دمبلز + بنش',['رجلك اللي ورا على البنش، واللي قدام بعيدة كفاية إن ركبتك متعديش صوابعك كتير.','انزل على طول لتحت لحد ما الركبة اللي ورا تقرب من الأرض.','ابدأ بالرجل الأضعف، واعمل نفس العدد بالتانية.'],'التوازن صعب في الأول، ابدأ من غير دمبل أو بدمبل خفيف.'),
+      X('lg-thrust','Barbell_Hip_Thrust','هيب ثرست بالبار','Barbell Hip Thrust',3,'8–10 عدات','راحة 90 ث','بار + بنش + مخدة للبار',['لوح كتفك على حرف البنش، والبار على الحوض بمخدة.','ادفع بكعبك لحد ما جسمك يبقى مستقيم من الكتف للركبة، واعصر المقعدة ثانيتين.','دقنك لتحت وبصتك لقدام.'],'متقوّسش ضهرك فوق، الحركة من المقعدة مش من الضهر.'),
+      X('lg-curl','Seated_Leg_Curl','ليج كيرل وإنت قاعد','Seated Leg Curl',3,'10–12 عدة','راحة 60 ث','جهاز الليج كيرل',['ظبط الجهاز بحيث ركبتك عند محور الحركة.','انزل بالرجل لتحت واعصر ثانية، وارجع ببطء في 3 ثواني.'],'الخلفية الضعيفة بتتشد في الجري والبادل، فالرجوع البطيء هنا مهم.'),
+      X('lg-calf','Standing_Calf_Raises','سمانة وإنت واقف','Standing Calf Raise',3,'12–15 عدة','راحة 60 ث','جهاز السمانة أو سلمة',['انزل لتحت خالص لحد ما تحس بشد، واثبت ثانية.','اطلع على أطراف صوابعك لآخر حد واعصر ثانية.'],'متنططش بسرعة. الحركة الكاملة البطيئة بتحمي وتر أكيليس في الجري والبادل.')],
+    coreNote:'دايرة: تمرينين، 3 لفات. خفيف لأن السكوات شغّل البطن.',
+    core:[
+      X('lg-crunch','Cable_Crunch','كرانش بالكابل','Cable Crunch',3,'12–15 عدة','على طول للي بعده','كابل + حبل + مرتبة',['اركع والحبل جنب راسك، والوسط ثابت.','لف ضهرك لتحت كأنك بتقرّب صدرك من وسطك.'],'لو بتشد بدراعك، الوزن تقيل.'),
+      X('lg-side','Side_Bridge','سايد بلانك','Side Plank',3,'30–45 ث لكل جنب','راحة 60 ث بعد اللفة','مرتبة',['الكوع تحت الكتف، وجسمك خط واحد.','ارفع وسطك لفوق ومتسيبوش ينزل.'],'وقّف لما الوسط يبدأ ينزل.')],
+    cardio:'10 دقايق عجلة خفيفة بس عشان رجلك تفك، من غير مشي بميل النهارده.'},
+
+  'push-b': {padel:'full', tab:'Push B', wd:'الخميس', title:'Push B: الانكلاين بالبار هو الأساسي',
+    pair:'بيكمّل Push A: الانكلاين هنا بالبار وتقيل، والفلات بالدمبل. الكتف بالجهاز عشان تقدر تشيل تقيل بأمان، والرفرفة وإنت قاعد عشان متغشّش. الترايسبس فوق الراس عشان يشتغل على الراس الطويلة اللي البوش داون مبيوصلهاش كويس.',
+    warm:['5 دقايق عجلة أو إليبتيكال.','لف الكتف 10 مرات، و15 مرة شد أستك قدام صدرك.','قبل الانكلاين: البار فاضي ×12، ونص وزنك ×8، و75% ×4.'],
+    main:[
+      X('pb-inc','Barbell_Incline_Bench_Press_-_Medium_Grip','بنش عالي بالبار','Incline Barbell Bench Press',3,'6–8 عدات','راحة 2–2.5 د','بار + بنش بميل 30°',['الميل 30°، ولوحين الكتف لورا ولتحت.','البار ينزل على أعلى الصدر تحت الترقوة.','ادفع لفوق ولورا سنة لحد ما يبقى فوق كتفك.'],'متشيلش وسطك من البنش. اطلب حد يسبوتك.'),
+      X('pb-db','Dumbbell_Bench_Press','بنش فلات بالدمبلز','Dumbbell Bench Press',3,'8–10 عدات','راحة 90 ث','دمبلز + بنش مستوي',['انزل أعمق من البار لحد ما تحس بشد في الصدر.','الكوع بزاوية 45° تقريبًا، واطلع والدمبلز يقربوا من بعض.'],'متنزلش بسرعة وتخبط في آخر الحركة.'),
+      X('pb-mach','Leverage_Shoulder_Press','ضغط كتف بالجهاز (بأعلى وزن)','Machine Shoulder Press',2,'6–8 عدات','راحة 2 د','جهاز ضغط الكتف',['قبلهم مجموعة إحماء واحدة بنص الوزن ×8.','ظبط الكرسي بحيث المقابض في مستوى كتفك.','ادفع لفوق وانزل ببطء، وضهرك لازق في المسند.'],'متقوّسش ضهرك عشان تزق الوزن.'),
+      X('pb-lat','Seated_Side_Lateral_Raise','رفرفة جانبي وإنت قاعد','Seated Lateral Raise',3,'12–15 عدة','راحة 60 ث','دمبلز خفيفة + بنش',['القعدة بتمنعك تتمرجح، فالكتف هو اللي شغال بس.','ارفع لمستوى الكتف، والكوع هو اللي بيقود.'],'لو مش قادر تكمل من غير مرجحة، الوزن تقيل.'),
+      X('pb-oh','Cable_Rope_Overhead_Triceps_Extension','ترايسبس فوق الراس بالحبل','Overhead Rope Triceps Extension',3,'10–12 عدة','راحة 60 ث','كابل + حبل',['ضهرك للجهاز، خطوة لقدام، وبطنك مشدودة.','الكوع جنب راسك وثابت، افرد لقدام لحد ما الدراع يتفرد.','ارجع ببطء لحد ما تحس بشد ورا الدراع.'],'متقوّسش ضهرك، خلي القفص الصدري لتحت.')],
+    coreNote:'دايرة: 3 تمارين، 3 لفات. التركيز: الجنب وثبات الجسم ضد اللف، عشان يكمّل يوم A.',
+    core:[
+      X('pb-bug','Dead_Bug','ديد بج','Dead Bug',3,'8 لكل جنب','على طول للي بعده','مرتبة',['نام على ضهرك، وأسفل ضهرك لازق في الأرض طول الوقت.','افرد إيد ورجل عكس بعض ببطء، ونَفَسك طالع.'],'لو ضهرك اترفع من الأرض، قصّر المسافة.'),
+      X('pb-chop','Standing_Cable_Wood_Chop','وود تشوب بالكابل','Cable Wood Chop',3,'10 لكل جنب','على طول للي بعده','كابل عالي + مقبض',['اسحب من فوق لتحت بالوراب، واللف من الجذع والحوض مع بعض.','دراعك شبه مفرود، والحركة متحكم فيها.'],'متشدش بدراعك، اللف من البطن.'),
+      X('pb-side','Side_Bridge','سايد بلانك','Side Plank',3,'30–45 ث لكل جنب','راحة 60 ث بعد اللفة','مرتبة',['الكوع تحت الكتف، وجسمك خط واحد.','ارفع وسطك لفوق ومتسيبوش ينزل.'],'وقّف لما الوسط يبدأ ينزل.')],
+    cardio:'النهارده جزء السرعة بتاع البادل اللي فوق هو الكارديو، فمفيش مشي بميل. لو عايز تزود: 10 دقايق مشي بميل خفيف.'},
+
+  'pull-b': {padel:'light', tab:'Pull B', wd:'الجمعة', title:'Pull B: اللات بول داون تقيل',
+    pair:'بيكمّل Pull A: من غير ديدلفت ولا ضغط على أسفل الضهر، عشان يبقى في الأسبوع يوم واحد بس تقيل على أسفل الضهر (Pull A). اللات بول داون هنا أول تمرين وبمسكة ضيقة وتقيل، والسحب بدراع واحد يصلّح أي فرق بين الجنبين. البايسبس على بنش مايل عشان يشتغل وهو متمدد.',
+    warm:['5 دقايق على جهاز التجديف أو العجلة.','15 مرة شد أستك قدام صدرك، و10 مرات تعلق في العقلة وانزل لوحين الكتف (scap pull).','قبل البول داون: نص الوزن ×10، و75% ×5.'],
+    main:[
+      X('pb-cgp','Close-Grip_Front_Lat_Pulldown','لات بول داون مسكة ضيقة','Close-Grip Lat Pulldown',4,'6–8 عدات','راحة 2 د','جهاز البول داون',['امسك بعرض كتفك أو أضيق سنة، وصدرك لفوق.','اسحب لأعلى الصدر والكوع نازل لتحت جنب جسمك.','اطلع ببطء لحد التمدد الكامل.'],'ده أتقل تمرين النهارده، بس من غير مرجحة.'),
+      X('pb-row','One-Arm_Dumbbell_Row','سحب دمبل بدراع واحد','One-Arm Dumbbell Row',3,'8–10 لكل جنب','راحة 60 ث بين الجنبين','دمبل + بنش',['ركبة وإيد على البنش، وضهرك مفرود.','اسحب الدمبل ناحية وسطك مش صدرك، والكوع قريب من جسمك.','انزل ببطء لحد التمدد.'],'متلفّش جسمك عشان تطلع الدمبل.'),
+      X('pb-sap','Straight-Arm_Pulldown','بول داون والدراع مفرود','Straight-Arm Pulldown',2,'12–15 عدة','راحة 60 ث','كابل عالي + بار أو حبل',['دراعك شبه مفرود وثابت، ووسطك مايل لقدام سنة.','انزل بالبار لحد فخادك بعضلة الجنب (اللاتس) مش بالترايسبس.'],'لو الكوع بيتني، إنت كده بتعمل ترايسبس.'),
+      X('pb-rev','Reverse_Machine_Flyes','رفرفة خلفي بالجهاز','Reverse Machine Fly',3,'15 عدة','راحة 60 ث','جهاز الفراشة (عكسي)',['صدرك لازق في المسند والكوع مثني سنة.','افتح لورا بالكتف الخلفي لحد ما الدراع يبقى في خط جسمك.'],'خفيف ونضيف، متشدش بضهرك.'),
+      X('pb-curl','Incline_Dumbbell_Curl','بايسبس دمبل على بنش مايل','Incline Dumbbell Curl',3,'10–12 عدة','راحة 60 ث','دمبلز + بنش 45–60°',['دراعك نازل ورا جسمك سنة، وده بيمد البايسبس.','اطلع من غير ما الكوع يتقدم لقدام، وانزل ببطء.'],'الوزن هنا أخف من البار، وده طبيعي.')],
+    coreNote:'دايرة: تمرينين، 3 لفات.',
+    core:[
+      X('pb-roll','Ab_Roller','العجلة (Ab Roller) من على الركبة','Ab Wheel Rollout',3,'8–10 عدات','على طول للي بعده','عجلة البطن + مرتبة',['اقفل بطنك وشد المقعدة قبل ما تتحرك.','ارجع بالبطن مش بالدراع.'],'لو ضهرك اتقوس قصّر المسافة.'),
+      X('pb-hlr','Hanging_Leg_Raise','رفع رجل وإنت متعلق','Hanging Leg Raise',3,'8–12 عدة','راحة 60 ث بعد اللفة','بار عقلة',['من غير مرجحة، ولف الحوض لفوق.','انزل ببطء.'],'لو صعب، اعمله والركبة مثنية.')],
+    cardio:'مشي على المشاية بميل 15 دقيقة بس، خفيف عشان رجلك تبقى مرتاحة يوم السبت.'}
+};
+
+const PADEL = {
+  mob:[
+    X('wgs','Worlds_Greatest_Stretch','World\'s Greatest Stretch','World\'s Greatest Stretch',1,'5 لكل جنب','على طول للي بعده','مرتبة',['خطوة لانج واسعة، والإيد اللي جنب الرجل اللي قدام على الأرض.','لف صدرك وارفع الإيد التانية للسقف وعينك معاها.','ده بيفك الحوض وأعلى الضهر، وهما مصدر لفة الضربة.'],'متستعجلش، اثبت ثانيتين فوق في كل لفة.'),
+    X('groin','Groiners','سبايدرمان لانج','Spiderman Lunge (Groiners)',1,'8 لكل جنب','على طول للي بعده','مرتبة',['من وضع الضغط، هات رجلك جنب إيدك وارجع.','حس بشد في الحوض والفخد من جوه.'],'متخليش وسطك يطلع لفوق كتير.'),
+    X('hipc','Standing_Hip_Circles','لف الحوض وإنت واقف','Standing Hip Circles',1,'10 لكل اتجاه','على طول للي بعده','من غير أدوات',['إيدك على وسطك، ولف الحوض في دواير كبيرة.','نص المرات مع عقارب الساعة ونصها عكسها.'],'الحركة من الحوض، الكتف ثابت.'),
+    X('er','External_Rotation_with_Band','لف الكتف لبرا بالأستك','Band External Rotation',2,'15 لكل دراع','راحة 30 ث','أستك',['الكوع لازق في جنبك ومثني 90°.','لف الساعد لبرا ببطء وارجع ببطء.','ده أهم تمرين يحمي الكتف من السماش والبانديخا.'],'خفيف جدًا، لو الكوع بيبعد عن جنبك الأستك تقيل.')],
+  str:[
+    X('bound','Lateral_Bound','سكيتر جامب (نط جانبي)','Skater Jump',3,'5 لكل جنب','راحة 60 ث','من غير أدوات',['انط للجنب من رجل لرجل، وانزل على رجل واحدة.','اثبت ثانية لما تنزل، الركبة فوق صوابعك.','ده نفس دفعة الرجل لما تجري على كورة في الجنب.'],'لو رجلك لسه تعبانة من يوم الرجل، شيل التمرين ده النهارده.'),
+    X('twist','Medicine_Ball_Full_Twist','رمي الكورة الطبية بلفة الجسم','Med Ball Rotational Throw',3,'8 لكل جنب','راحة 60 ث','كورة طبية 3–5 كجم',['اقف وجنبك للحيطة وارمي الكورة فيها بلفة جسمك، أو سلّمها لزميل زي الصورة.','اللفة تبدأ من الرجل والحوض وبعدين الصدر، زي الضربة بالظبط.','لو لوحدك: نفس اللفة ماسك الكورة بسرعة ومن غير رمي.'],'متلفش بدراعك بس، القوة من الحوض.'),
+    X('ankle','Balance_Board','توازن على رجل واحدة / لوح التوازن','Single-Leg Balance / Balance Board',3,'30 ث لكل رجل','راحة 30 ث','لوح توازن أو BOSU أو الأرض',['ابدأ على الأرض على رجل واحدة، الركبة مثنية سنة زي وقفة البادل.','لما تبقى سهلة: غمّض عينك، أو اقف على لوح التوازن أو الـ BOSU.','الكاحل من أكتر الأماكن اللي بتتصاب في البادل، وده أشهر تمرين لحمايته.'],'لو بتمسك في حاجة طول الوقت، ارجع للأرض الأول.'),
+    X('wext','Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl','ريست كيرل والكف لتحت (Reverse Wrist Curl)','Reverse Wrist Curl',3,'15 عدة لكل إيد','راحة 30 ث','دمبل خفيف 2–4 كجم',['ساعدك على فخدك والكف لتحت، والرسغ بس هو اللي بيتحرك.','اطلع بالرسغ لفوق، وانزل ببطء في 3 ثواني.','الكوع (padel elbow) أكتر إصابة في البادل، والتمرين ده بيقوّي العضلة اللي بتتصاب.'],'الوزن خفيف جدًا. لو الكوع بيوجعك أصلًا، اسأل دكتور علاج طبيعي الأول.')],
+  spd:[
+    X('shuffle','Side_to_Side_Box_Shuffle','حركة جانبية سريعة','Lateral Shuffle',8,'15 ث شغل / 45 ث راحة','الراحة جوه المجموعة','بوكس واطي أو قمعين',['وقفة البادل: ركبة مثنية ووزنك على مشط رجلك.','اتحرك للجنب بسرعة من غير ما رجليك يخبطوا في بعض.','ده نفس إيقاع الرالي: مجهود قصير وراحة.'],'متقفش مفرود، خليك واطي طول الـ 15 ثانية.'),
+    X('rope','Rope_Jumping','نط الحبل','Jump Rope',5,'30 ث شغل / 30 ث راحة','الراحة جوه المجموعة','حبل نط',['نط واطي على مشط رجلك، والحركة من الرسغ.','بيقوّي الكاحل والسمانة للوقفات المفاجئة.'],'لو السمانة أو الكعب بيوجعك، قلل الوقت.')]
+};
+const padelOf = d => {
+  const lvl = DAYS[d].padel;
+  if (!lvl) return {mob: [], str: [], spd: []};
+  const tag = x => Object.assign({}, x, {id: d + '-pd-' + x.id});
+  return {mob: PADEL.mob.map(tag), str: lvl === 'full' ? PADEL.str.map(tag) : [], spd: lvl === 'full' ? PADEL.spd.map(tag) : []};
+};
+
+const WEEK = [['السبت','راحة'],['الأحد','راحة + مشي'],['الاتنين','legs'],['التلات','push-a'],['الأربع','pull-a'],['الخميس','push-b'],['الجمعة','pull-b']];
+const JS_DAY = ['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+const NEXT = {0:'legs',1:'legs',2:'push-a',3:'pull-a',4:'push-b',5:'pull-b',6:'legs'};
+
+const KEY = 'ppl-push-v1';
+let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = JS_DAY[new Date().getDay()];
+let cur = DAYS[location.hash.slice(1)] ? location.hash.slice(1) : NEXT[new Date().getDay()];
+
+const card = (e, i) => {
+  const s = st[e.id] || {}, done = s.done || [];
+  const all = done.filter(Boolean).length === e.sets;
+  return `<article class="card${all ? ' done' : ''}">
+    <div class="pics">
+      <figure><img src="img/${e.img}_0.jpg" alt="${e.ar}: وضع البداية" loading="lazy" width="850" height="567"><figcaption>البداية</figcaption></figure>
+      <figure><img src="img/${e.img}_1.jpg" alt="${e.ar}: وضع النهاية" loading="lazy" width="850" height="567"><figcaption>النهاية</figcaption></figure>
+    </div>
+    <div>
+      <div class="hd"><span class="num">${i}</span><div><h3>${e.ar}</h3><div class="en">${e.en}</div></div></div>
+      <div class="rx"><span class="main">${e.sets} × ${e.reps}</span><span>${e.rest}</span><span>${e.gear}</span></div>
+      <ul>${e.cues.map(c => `<li>${c}</li>`).join('')}</ul>
+      <p class="warn"><b>غلطة شائعة:</b> ${e.warn}</p>
+      <div class="log">
+        <label>الوزن <input type="number" inputmode="decimal" min="0" step="0.5" data-w="${e.id}" value="${esc(s.w ?? '')}" placeholder="كجم" aria-label="الوزن المستخدم في ${e.ar}"></label>
+        ${Array.from({length: e.sets}, (_, k) => `<button type="button" class="set" data-id="${e.id}" data-k="${k}" aria-pressed="${!!done[k]}" aria-label="مجموعة ${k + 1}">${k + 1}</button>`).join('')}
+      </div>
+    </div>
+  </article>`;
+};
+
+const exOf = d => { const p = padelOf(d); return p.mob.concat(DAYS[d].main, DAYS[d].core, p.str, p.spd); };
+const progress = () => {
+  const ex = exOf(cur), total = ex.reduce((a, e) => a + e.sets, 0);
+  const d = ex.reduce((a, e) => a + ((st[e.id] || {}).done || []).filter(Boolean).length, 0);
+  document.getElementById('pct').textContent = `${d} / ${total} مجموعة`;
+  document.getElementById('fill').style.width = (d / total * 100) + '%';
+};
+
+const render = () => {
+  const D = DAYS[cur];
+  document.getElementById('week').innerHTML = WEEK.map(([wd, v]) => {
+    const t = wd === today ? ' today' : '';
+    return DAYS[v]
+      ? `<button type="button" class="${t}" data-day="${v}" aria-pressed="${v === cur}"><b>${DAYS[v].tab}</b>${wd}${t ? ' · النهارده' : ''}</button>`
+      : `<div class="${t}"><b>${v}</b>${wd}${t ? ' · النهارده' : ''}</div>`;
+  }).join('');
+  let n = 0;
+  const P = padelOf(cur);
+  document.getElementById('day').innerHTML = `
+    <div class="dayhd"><h2>${D.title}</h2><p class="lead">${D.wd} · ${D.main.length} تمارين أساسية + ${D.core.length} بطن${D.padel === 'full' ? ' + فيتنس بادل كامل' : D.padel ? ' + موبيليتي بادل' : ''}</p><div class="pair">${D.pair}</div></div>
+    <div class="sec"><h2>الإحماء</h2><p>7–8 دقايق، متتنطّش</p></div>
+    <div class="box"><ul>${D.warm.map(w => `<li>${w}</li>`).join('')}</ul></div>
+    ${P.mob.length ? `<div class="sec"><h2>موبيليتي البادل</h2><p>جزء من الإحماء، 6 دقايق</p></div>${P.mob.map(e => card(e, ++n)).join('')}` : ''}
+    <div class="sec"><h2>التمرين الأساسي</h2></div>
+    ${D.main.map(e => card(e, ++n)).join('')}
+    <div class="sec"><h2>بلوك البطن والـ core</h2><p>${D.coreNote}</p></div>
+    ${D.core.map(e => card(e, ++n)).join('')}
+    ${P.str.length ? `<div class="sec"><h2>فيتنس البادل: قوة وحماية</h2><p>10 دقايق، بعد البطن</p></div>${P.str.map(e => card(e, ++n)).join('')}
+    <div class="sec"><h2>فيتنس البادل: سرعة وتحمّل</h2><p>8–10 دقايق، مكان المشي بميل</p></div>${P.spd.map(e => card(e, ++n)).join('')}` : ''}
+    <div class="sec"><h2>الختام: كارديو حرق</h2></div>
+    <div class="box"><p style="margin:0">${D.cardio} لازم تقدر تتكلم وإنت ماشي بس بصعوبة بسيطة.</p></div>`;
+  progress();
+};
+
+document.addEventListener('click', ev => {
+  const day = ev.target.closest('[data-day]');
+  if (day) { cur = day.dataset.day; history.replaceState(null, '', '#' + cur); render(); return; }
+  const b = ev.target.closest('.set');
+  if (b) {
+    const s = st[b.dataset.id] = st[b.dataset.id] || {};
+    s.done = s.done || [];
+    s.done[+b.dataset.k] = !s.done[+b.dataset.k];
+    b.setAttribute('aria-pressed', s.done[+b.dataset.k]);
+    const e = exOf(cur).find(x => x.id === b.dataset.id);
+    b.closest('.card').classList.toggle('done', s.done.filter(Boolean).length === e.sets);
+    save(); progress();
+  }
+  if (ev.target.id === 'reset') {
+    // keep last weights, clear only this day's ticks
+    for (const e of exOf(cur)) if (st[e.id]) st[e.id].done = [];
+    save(); render();
+  }
+});
+document.addEventListener('change', ev => {
+  const id = ev.target.dataset && ev.target.dataset.w;
+  if (!id) return;
+  (st[id] = st[id] || {}).w = ev.target.value;
+  save();
+});
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (DAYS[h] && h !== cur) { cur = h; render(); } });
+
+render();
+}
+</script>
+</body>
+</html>
